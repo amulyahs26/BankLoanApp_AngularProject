@@ -1,0 +1,20 @@
+
+.page-wrap {
+  padding-top: 72px;
+  background: #f5f7fb;
+  min-height: calc(100vh - 56px);
+}
+
+.stat-card {
+  border-radius: 14px;
+}
+
+.customer-table th {
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: #445;
+}
+
+.customer-table tbody tr:hover {
+  background: #fbfcff;
+}

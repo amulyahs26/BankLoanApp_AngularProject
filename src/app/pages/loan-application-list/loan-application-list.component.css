@@ -1,0 +1,24 @@
+
+.page-wrap {
+  padding-top: 72px;
+  background: #f5f7fb;
+  min-height: calc(100vh - 56px);
+}
+
+.stat-card {
+  border-radius: 14px;
+}
+
+.app-table th {
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: #445;
+}
+
+.app-table td {
+  vertical-align: middle;
+}
+
+.app-table tbody tr:hover {
+  background: #fbfcff;
+}

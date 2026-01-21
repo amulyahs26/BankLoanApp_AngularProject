@@ -1,0 +1,25 @@
+.loan-card {
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.loan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.card-header {
+  background: #f8f9fa;
+  font-size: 0.95rem;
+}
+
+.progress {
+  background-color: #e9ecef;
+}
+
+.container.mt-4{
+    margin-top: 80px;
+}
+body {
+  padding-top: 4.5rem;
+}

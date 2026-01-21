@@ -1,0 +1,98 @@
+<app-customer-navbar></app-customer-navbar>
+<section class="hero-section text-white d-flex align-items-center">
+  <div class="container text-center">
+    <h1 class="fw-bold display-5">
+      Smart Banking. Faster Loans.
+    </h1>
+    <p class="lead mt-3">
+      Apply for Personal, Home, Education and Business loans
+      with quick approval and low interest rates.
+    </p>
+
+    <button class="btn btn-warning btn-lg me-3" (click)="applyLoan()" >
+      <i class="fa fa-file-text"></i> Apply for Loan
+    </button>
+
+    <button class="btn btn-outline-light btn-lg" >
+      <i class="fa fa-info-circle"></i> Learn More
+    </button>
+  </div>
+</section>
+<section class="container my-5">
+  <h2 class="text-center fw-bold mb-4">Our Loan Services</h2>
+
+  <div class="row g-4">
+    <div class="col-md-3" *ngFor="let loan of loans">
+      <div class="card text-center shadow-sm h-100">
+        <div class="card-body">
+          <i [class]="loan.icon + ' fa-3x text-primary mb-3'"></i>
+          <h5 class="fw-bold">{{ loan.name }}</h5>
+          <p class="text-muted">{{ loan.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bg-light py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-4">Current Interest Rates</h2>
+
+    <table class="table table-bordered table-hover text-center">
+      <thead class="table-primary">
+        <tr>
+          <th>Loan Type</th>
+          <th>Interest Rate</th>
+          <th>Max Tenure</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Personal Loan</td>
+          <td>10.5%</td>
+          <td>5 Years</td>
+        </tr>
+        <tr>
+          <td>Home Loan</td>
+          <td>7.2%</td>
+          <td>25 Years</td>
+        </tr>
+        <tr>
+          <td>Education Loan</td>
+          <td>6.8%</td>
+          <td>10 Years</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="container my-5">
+  <div class="row text-center">
+    <div class="col-md-4">
+      <i class="fa fa-shield fa-3x text-success"></i>
+      <h5 class="mt-2">Secure Banking</h5>
+      <p>Industry-grade security & encrypted data</p>
+    </div>
+
+    <div class="col-md-4">
+      <i class="fa fa-clock fa-3x text-primary"></i>
+      <h5 class="mt-2">Fast Approval</h5>
+      <p>Loan approval within 24 hours</p>
+    </div>
+
+    <div class="col-md-4">
+      <i class="fa fa-thumbs-up fa-3x text-warning"></i>
+      <h5 class="mt-2">Trusted by Millions</h5>
+      <p>Serving customers across India</p>
+    </div>
+  </div>
+</section>
+<section class="bg-primary text-white text-center py-5">
+  <h2 class="fw-bold">Ready to Apply for a Loan?</h2>
+  <p class="lead">Simple process. Transparent terms.</p>
+  <button class="btn btn-warning btn-lg" routerLink="/newloanform">
+    <i class="fa fa-paper-plane"></i> Apply Now
+  </button>
+</section>
+<footer class="bg-dark text-white text-center py-3">
+  © 2025 AmulyaTrustBank | All Rights Reserved
+</footer>

@@ -1,0 +1,56 @@
+<app-customer-navbar></app-customer-navbar>
+
+<div class="container py-4 page-wrap">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow">
+        <div class="card-header bg-light">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <div class="fw-bold">My Account</div>
+              <div class="text-muted small">Your registered profile details</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body" *ngIf="profile; else noProfile">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="text-muted small">Account Holder Name</div>
+              <div class="fw-semibold">{{ profile.fullName }}</div>
+            </div>
+            <div class="col-md-6">
+              <div class="text-muted small">Customer ID</div>
+              <div class="fw-semibold">{{ profile.id }}</div>
+            </div>
+            <div class="col-md-6">
+              <div class="text-muted small">Email</div>
+              <div class="fw-semibold">{{ profile.email }}</div>
+            </div>
+            <div class="col-md-6">
+              <div class="text-muted small">Mobile</div>
+              <div class="fw-semibold">{{ profile.mobile }}</div>
+            </div>
+          </div>
+
+          <hr class="my-4" />
+
+          <div class="d-flex justify-content-end">
+            <button class="btn btn-outline-danger" (click)="logout()">
+              <i class="fa fa-sign-out me-1"></i> Logout
+            </button>
+          </div>
+        </div>
+
+        <ng-template #noProfile>
+          <div class="card-body">
+            <div class="alert alert-light border mb-0">
+              <div class="fw-semibold">No profile found</div>
+              <div class="text-muted small">Please login again.</div>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>

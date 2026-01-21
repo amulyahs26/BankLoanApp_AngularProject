@@ -1,0 +1,135 @@
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">
+      <i class="fa fa-university me-2"></i>Bank Loan System
+    </a>
+
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/bankerlist">
+            <i class="fa fa-bar-chart me-1"></i>Analytics
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" (click)="goToCustomers()">
+            <i class="fa fa-users me-1"></i>Customers
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" (click)="goToLoans()">
+            <i class="fa fa-file-text me-1"></i>Loans
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isAdmin">
+          <a class="nav-link" routerLink="/managebankers">
+            <i class="fa fa-user-plus me-1"></i>Manage Bankers
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-danger" (click)="logout()">
+            <i class="fa fa-sign-out me-1"></i>Logout
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Dashboard Content -->
+<div class="container mt-4">
+
+  <!-- Summary Cards -->
+  <div class="row g-3 mb-4 text-center">
+
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <i class="fa fa-file-text fa-2x text-primary"></i>
+          <h6 class="mt-2">Loans This Month</h6>
+          <h4 class="fw-bold">{{ analytics.monthlyLoans }}</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <i class="fa fa-users fa-2x text-success"></i>
+          <h6 class="mt-2">Total Customers</h6>
+          <h4 class="fw-bold">{{ analytics.totalCustomers }}</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <i class="fa fa-check-circle fa-2x text-warning"></i>
+          <h6 class="mt-2">Approved Loans</h6>
+          <h4 class="fw-bold">{{ analytics.approvedLoans }}</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <i class="fa fa-rupee fa-2x text-danger"></i>
+          <h6 class="mt-2">Top Loan Type</h6>
+          <h5 class="fw-bold">{{ analytics.topLoanType }}</h5>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Analysis Section -->
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">
+        <i class="fa fa-bar-chart me-2"></i>Loan Analytics – Current Month
+      </h5>
+    </div>
+
+    <div class="card-body">
+      <div class="row">
+
+        <div class="col-md-6">
+          <h6 class="fw-bold mb-3">Loans by Category</h6>
+          <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between"
+                *ngFor="let c of analytics.categoryBreakdown">
+              <span>
+                <i class="fa fa-folder-open me-1"></i>{{ c.type }}
+              </span>
+              <span class="badge bg-primary rounded-pill">
+                {{ c.count }}
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-md-6">
+          <h6 class="fw-bold mb-3">Key Observations</h6>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              📌 Maximum loans applied under
+              <strong>{{ analytics.topLoanType }}</strong>
+            </li>
+            <li class="list-group-item">
+              📌 Approval rate:
+              <strong>{{ analytics.approvalRate }}%</strong>
+            </li>
+            <li class="list-group-item">
+              📌 Customer growth steady this month
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

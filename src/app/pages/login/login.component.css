@@ -1,0 +1,29 @@
+.auth-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef5ff, #f7fbff);
+}
+
+.auth-card {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.auth-left {
+  background: linear-gradient(135deg, #0d6efd, #2b4fff);
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.invalid-msg {
+  color: #b02a37;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}

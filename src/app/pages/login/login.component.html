@@ -1,0 +1,141 @@
+<div class="auth-page">
+  <div class="container py-5">
+    <div class="row justify-content-center align-items-center g-4">
+      <div class="col-lg-10">
+        <div class="card border-0 shadow-lg auth-card">
+          <div class="row g-0">
+            <div class="col-md-5 auth-left text-white">
+              <div class="p-4 p-lg-5 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex align-items-center gap-2 mb-3">
+                    <div class="brand-mark">
+                      <i class="fa fa-university"></i>
+                    </div>
+                    <div>
+                      <div class="fw-bold">Amulya Trust Bank</div>
+                      <div class="small opacity-75">Secure Loan Portal</div>
+                    </div>
+                  </div>
+
+                  <h3 class="fw-bold mb-2">Welcome</h3>
+                  <p class="mb-0 opacity-90">
+                    New user? Create your account in seconds.
+                    Existing user? Login with your email or mobile.
+                  </p>
+                </div>
+
+                <div class="small opacity-75">
+                  Banker logins (demo):
+                  <span class="fw-semibold">banker&#64;amulya.com</span>
+                  / <span class="fw-semibold">loanofficer&#64;amulya.com</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-7">
+              <div class="p-4 p-lg-5">
+
+                <div class="d-flex gap-2 mb-4">
+                  <button class="btn" [class.btn-primary]="activeTab==='login'" [class.btn-outline-primary]="activeTab!=='login'" (click)="setTab('login')">
+                    Login
+                  </button>
+                  <button class="btn" [class.btn-primary]="activeTab==='register'" [class.btn-outline-primary]="activeTab!=='register'" (click)="setTab('register')">
+                    Register
+                  </button>
+                </div>
+
+                <div *ngIf="activeTab==='login'">
+                  <div class="d-flex gap-2 mb-3">
+                    <button class="btn btn-sm" [class.btn-dark]="activeRole==='customer'" [class.btn-outline-dark]="activeRole!=='customer'" (click)="setRole('customer')">Customer</button>
+                    <button class="btn btn-sm" [class.btn-dark]="activeRole==='banker'" [class.btn-outline-dark]="activeRole!=='banker'" (click)="setRole('banker')">Banker</button>
+                  </div>
+
+                  <form [formGroup]="loginForm" (ngSubmit)="submitLogin()" novalidate>
+                    <div class="mb-3">
+                      <label class="form-label fw-semibold">Email / Mobile</label>
+                      <input class="form-control" formControlName="identifier" placeholder="Enter email or 10-digit mobile" />
+                      <div class="invalid-msg" *ngIf="loginForm.get('identifier')?.touched && loginForm.get('identifier')?.invalid">
+                        <div *ngIf="loginForm.get('identifier')?.errors?.['required']">Email/Mobile is required.</div>
+                        <div *ngIf="loginForm.get('identifier')?.errors?.['emailOrMobile']">Enter a valid email or mobile number.</div>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label fw-semibold">Password</label>
+                      <input class="form-control" type="password" formControlName="password" placeholder="Enter password" />
+                      <div class="invalid-msg" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+                        <div *ngIf="loginForm.get('password')?.errors?.['required']">Password is required.</div>
+                        <div *ngIf="loginForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters.</div>
+                      </div>
+                    </div>
+
+                    <button class="btn btn-primary w-100" type="submit">
+                      Login
+                    </button>
+                  </form>
+                </div>
+
+                <div *ngIf="activeTab==='register'">
+                  <form [formGroup]="registerForm" (ngSubmit)="submitRegister()" novalidate>
+                    <div class="row g-3">
+                      <div class="col-12">
+                        <label class="form-label fw-semibold">Account Holder Name</label>
+                        <input class="form-control" formControlName="fullName" placeholder="Enter full name" />
+                        <div class="invalid-msg" *ngIf="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.invalid">
+                          <div *ngIf="registerForm.get('fullName')?.errors?.['required']">Name is required.</div>
+                          <div *ngIf="registerForm.get('fullName')?.errors?.['minlength']">Name should be at least 3 characters.</div>
+                        </div>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input class="form-control" formControlName="email" placeholder="you@example.com" />
+                        <div class="invalid-msg" *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid">
+                          <div *ngIf="registerForm.get('email')?.errors?.['required']">Email is required.</div>
+                          <div *ngIf="registerForm.get('email')?.errors?.['email']">Enter a valid email.</div>
+                        </div>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label class="form-label fw-semibold">Mobile</label>
+                        <input class="form-control" formControlName="mobile" placeholder="10-digit mobile" />
+                        <div class="invalid-msg" *ngIf="registerForm.get('mobile')?.touched && registerForm.get('mobile')?.invalid">
+                          <div *ngIf="registerForm.get('mobile')?.errors?.['required']">Mobile is required.</div>
+                          <div *ngIf="registerForm.get('mobile')?.errors?.['pattern']">Enter a valid Indian mobile number.</div>
+                        </div>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label class="form-label fw-semibold">Password</label>
+                        <input class="form-control" type="password" formControlName="password" placeholder="Create password" />
+                        <div class="invalid-msg" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
+                          <div *ngIf="registerForm.get('password')?.errors?.['required']">Password is required.</div>
+                          <div *ngIf="registerForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters.</div>
+                        </div>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label class="form-label fw-semibold">Confirm Password</label>
+                        <input class="form-control" type="password" formControlName="confirmPassword" placeholder="Re-enter password" />
+                        <div class="invalid-msg" *ngIf="(registerForm.touched && registerForm.errors?.['passwordMismatch']) || (registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.invalid)">
+                          <div *ngIf="registerForm.get('confirmPassword')?.errors?.['required']">Confirm password is required.</div>
+                          <div *ngIf="registerForm.errors?.['passwordMismatch']">Passwords do not match.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button class="btn btn-success w-100 mt-4" type="submit">
+                      Create Account
+                    </button>
+                  </form>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center text-muted small mt-3">© 2025 Amulya Trust Bank</div>
+      </div>
+    </div>
+  </div>
+</div>

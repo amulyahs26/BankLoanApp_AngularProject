@@ -1,0 +1,54 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/home">
+      <i class="fa fa-university me-2"></i>
+      Amulya Trust Bank
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#customerNavbar"
+      aria-controls="customerNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="customerNavbar">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/newloanform" routerLinkActive="active">Apply Loan</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/myloans" routerLinkActive="active">My Loans</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/myaccount" routerLinkActive="active">My Account</a>
+        </li>
+
+        <li class="nav-item dropdown ms-lg-3" *ngIf="user">
+          <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa fa-user-circle me-1"></i>
+            {{ user.username }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <li>
+              <span class="dropdown-item-text small text-muted">
+                Customer ID: {{ user.id }}
+              </span>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <button class="dropdown-item text-danger" (click)="logout()">
+                <i class="fa fa-sign-out me-2"></i> Logout
+              </button>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item ms-lg-3" *ngIf="!user">
+          <a class="btn btn-outline-light btn-sm" routerLink="/login">Login</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

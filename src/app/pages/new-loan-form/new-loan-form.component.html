@@ -1,0 +1,111 @@
+<app-customer-navbar></app-customer-navbar>
+
+<div class="container mt-4 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <!-- Card -->
+      <div class="card shadow-lg border-0">
+        
+        <!-- Header -->
+        <div class="card-header bg-primary text-white py-3">
+          <h4 class="mb-0">
+            <i class="fa fa-file-text-o me-2"></i>
+            Loan Application Form
+          </h4>
+          <small>Fill in accurate information for faster approval</small>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body p-4">
+
+          <form [formGroup]="loanForm" (ngSubmit)="submit()">
+
+            <!-- Customer Name -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">
+                <i class="fa fa-user me-1"></i> Customer Name
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Enter full name"
+                formControlName="customerName"
+              />
+              <small class="text-muted" *ngIf="loanForm.get('customerName')?.disabled">
+                Account holder name is taken from your registration.
+              </small>
+            </div>
+
+            <!-- Loan Type -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">
+                <i class="fa fa-briefcase me-1"></i> Loan Type
+              </label>
+              <select class="form-select" formControlName="loanType">
+                <option value="">Select loan type</option>
+                <option>Home Loan</option>
+                <option>Education Loan</option>
+                <option>Personal Loan</option>
+                <option>Vehicle Loan</option>
+              </select>
+            </div>
+
+            <!-- Amount & Duration -->
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-semibold">
+                  <i class="fa fa-inr me-1"></i> Loan Amount
+                </label>
+                <input
+                  type="number"
+                  class="form-control"
+                  placeholder="₹ Amount"
+                  formControlName="amount"
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-semibold">
+                  <i class="fa fa-calendar me-1"></i> Duration (Years)
+                </label>
+                <input
+                  type="number"
+                  class="form-control"
+                  placeholder="Loan tenure"
+                  formControlName="duration"
+                />
+              </div>
+            </div>
+
+            <!-- Info Alert -->
+            <div class="alert alert-info d-flex align-items-center">
+              <i class="fa fa-info-circle me-2"></i>
+              <small>
+                Applications are reviewed within <strong>24–48 working hours</strong>.
+              </small>
+            </div>
+
+            <!-- Actions -->
+            <div class="d-flex justify-content-between mt-4">
+              <button
+                type="submit"
+                class="btn btn-success px-4"
+                [disabled]="loanForm.invalid"
+              >
+                <i class="fa fa-paper-plane me-1"></i> Submit Application
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Footer -->
+        <div class="card-footer text-center text-muted small">
+          © 2025 Secure Bank Loan Portal | All rights reserved
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
